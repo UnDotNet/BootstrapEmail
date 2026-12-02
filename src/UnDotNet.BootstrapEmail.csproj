@@ -6,7 +6,7 @@
         <Nullable>annotations</Nullable>
         <LangVersion>preview</LangVersion>
         <RootNamespace>UnDotNet.BootstrapEmail</RootNamespace>
-        <Version>1.1.2</Version>
+        <Version>1.2.0</Version>
         <!-- Fixed, so signed .NET Framework consumers need no binding redirects between releases. Never lower it:
              1.1.2 shipped as 1.1.2.0, and .NET won't load a lower version than the one a consumer was built against.
              Raise it only for a major version. -->
