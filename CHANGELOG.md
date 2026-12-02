@@ -10,6 +10,7 @@
   - Targets netstandard2.0 and net10.0 (was net6.0 and net8.0); .NET Framework 4.6.2+ uses the netstandard2.0 build
   - Strong-name signed, public key token `b133da57fcd6cae9`; AssemblyVersion stays 1.1.2.0, so apps built against 1.1.2 keep working
   - UnDotNet.HtmlToText 1.3.1: text output puts each table row on its own line and spaces its cells
+  - No longer depends on Microsoft.Extensions.FileProviders.Embedded (it was unused); reference it directly if your app used it through this package
 
 ### 🩹 Fixes
 
