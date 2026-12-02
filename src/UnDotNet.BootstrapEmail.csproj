@@ -1,14 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net6.0;net8.0</TargetFrameworks>
+        <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>annotations</Nullable>
         <LangVersion>preview</LangVersion>
         <RootNamespace>UnDotNet.BootstrapEmail</RootNamespace>
-        <GenerateManifests>true</GenerateManifests>
         <Version>1.1.2</Version>
-        
+        <!-- Fixed, so signed .NET Framework consumers need no binding redirects between releases. Never lower it:
+             1.1.2 shipped as 1.1.2.0, and .NET won't load a lower version than the one a consumer was built against.
+             Raise it only for a major version. -->
+        <AssemblyVersion>1.1.2.0</AssemblyVersion>
+        <!-- FileVersion would otherwise default to AssemblyVersion; keep it on the release (without any prerelease suffix) -->
+        <FileVersion>$([System.Text.RegularExpressions.Regex]::Match($(Version), '^\d+\.\d+\.\d+'))</FileVersion>
+        <!-- Strong naming lets signed .NET Framework assemblies reference this library.
+             The key is public on purpose (it is an identity, not a security boundary) and must never change. -->
+        <SignAssembly>true</SignAssembly>
+        <AssemblyOriginatorKeyFile>../UnDotNet.BootstrapEmail.snk</AssemblyOriginatorKeyFile>
+
         <Authors>John Campion</Authors>
         <PackageTags>bootstrap;email;fluentemail;templates</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -28,13 +37,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="AngleSharp" Version="1.0.4"/>
-      <PackageReference Include="AngleSharp.XPath" Version="2.0.3"/>
-      <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="6.0.0" Condition="'$(TargetFramework)' == 'net6.0'"/>
-      <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'"/>
-      <PackageReference Include="NUglify" Version="1.20.7"/>
-      <PackageReference Include="PreMailer.Net" Version="2.4.0"/>
-      <PackageReference Include="UnDotNet.HtmlToText" Version="1.0.0"/>
+      <PackageReference Include="AngleSharp" Version="1.11.0"/>
+      <PackageReference Include="AngleSharp.XPath" Version="2.0.10"/>
+      <PackageReference Include="NUglify" Version="1.24.1"/>
+      <PackageReference Include="PreMailer.Net" Version="2.7.4"/>
+      <PackageReference Include="UnDotNet.HtmlToText" Version="1.3.1"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -53,7 +60,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="UnDotNet.BootstrapEmail.Tests"/>
+        <InternalsVisibleTo Include="UnDotNet.BootstrapEmail.Tests" Key="0024000004800000940000000602000000240000525341310004000001000100952620d20e1a9f3d4e844bbd1397a2b7d9eb6583c5438bceac3927cfb71ec1e43f9ec5a5052293db64370b9c03f9530bafe68411110c9b75685f92bc5681f2cfdd15015eeb836a4ae382ae767fc7d4a9813aa31cc57938c0931d7e492cbb7954db300719d32f7b89791d72f37f8f997b1fcd19637873d44816d111c31243e1f2"/>
     </ItemGroup>
 
     <ItemGroup>

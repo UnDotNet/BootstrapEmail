@@ -26,13 +26,15 @@ internal class HeadStyle : Base<HeadStyle>
 
     private string PurgedCssFromHead()
     {
-        var css = Constants.SassCacheHead.Split("/*! allow_purge_after */");
+        var css = Constants.SassCacheHead.Split(new[] { "/*! allow_purge_after */" }, StringSplitOptions.None);
         var custom = css.Length > 1 ? css[1] : "";
         var groups = Regex.Matches(custom, @"\w*\.[\w\-]*[\s\S\n]+?(?=})}{1}")
+            .Cast<Match>()
             .Select(m => m.Value);
         foreach (var group in groups)
         {
             var selectors = Regex.Matches(group, @"^(\.[\w\-]*).*?((,+?)|{+?)")
+                .Cast<Match>()
                 .Select(m => m.Groups[1].Value)
                 .Distinct();
             var exist = selectors.Any(selector => _doc.QuerySelector(selector) != null);

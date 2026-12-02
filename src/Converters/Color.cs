@@ -19,7 +19,7 @@ internal class Color(IHtmlDocument doc) : Base<Color>(doc)
         EachNode("*[class*=dark]", node =>
         {
             var classes = node.ClassName;
-            foreach (var className in classes.Split(" "))
+            foreach (var className in classes.Split(' '))
             {
                 if (!className.StartsWith("dark:")) continue;
                 var color = className.Replace("dark:", "dark-");

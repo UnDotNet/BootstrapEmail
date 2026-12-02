@@ -29,7 +29,7 @@ internal class AddMissingMetaTags : Base<AddMissingMetaTags>
             Query = "meta[name=\"format-detection\"]",
             Code = "<meta name=\"format-detection\" content=\"telephone=no, date=no, address=no, email=no\">"
         }
-    }.Reverse().ToArray();
+    }.AsEnumerable().Reverse().ToArray();
 
     private readonly IHtmlDocument _doc;
     public AddMissingMetaTags(IHtmlDocument doc) : base(doc)
